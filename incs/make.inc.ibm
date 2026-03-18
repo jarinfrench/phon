@@ -1,0 +1,4 @@
+.SUFFIXES: .inc .f
+FC = xlf90 
+
+OFLAG  = -O3

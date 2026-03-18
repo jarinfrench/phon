@@ -1,0 +1,9 @@
+.SUFFIXES: .inc .f
+FC = f90 
+
+FREE = -freeform -nocpp -mips4 -64
+
+# optimization
+CFLAGS = -O -mips4 -64
+OFLAG  = -O3
+

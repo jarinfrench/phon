@@ -1,0 +1,41 @@
+# symmetryze force constant matrix
+#    LSYMM=.FALSE.
+NTI = 20
+LCENTRAL=.F.
+NAME1 = Si; NAME2 = O
+#NCYCLESEIG = 2
+LEIGEN = .T.
+#EIGSIZE = 1
+#RMAX=6.7
+
+# generate superlattice
+    LSUPER = .F.; 
+    NDIM = 1 1 1
+#LCENTRAL = .T.
+#DXSTART = 1 1 1
+
+# number of ions types and masses
+    NTYPES = 2;  MASS =  28.085 16.0
+    USETHIS = .T. .T.
+
+# free energy calculation
+    LFREE = .T.;  TEMPERATURE = 16000
+#    PTEMP = 10 200
+
+# q points section
+    LRECIP = .T.
+ND = 4; NPOINTS = 50 
+QI = 0.5 0.5 0.0    0.0 0.0 0.0    0.5 0.0 0.0    0.5 0.5 0.5
+
+QF = 0.0 0.0 0.0    0.5 0.0 0.0    0.5 0.5 0.5    0.0 0.0 0.0 
+
+# density of states
+    LGAMMA = .FALSE.
+    QA = 16; QB = 16; QC = 16
+    DOSIN = -20;  DOSEND = 25;  DOSSTEP = 0.1; DOSSMEAR = 0.2
+
+# write force constant matrix
+    LFORCEOUT = .T.
+
+# verbosity
+    IPRINT = 0

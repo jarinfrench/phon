@@ -1,0 +1,31 @@
+# generate superlattice
+     LCENTRAL=.F.
+#     LSUPER = .F.;
+     NDIM = 4 4 4;
+#LSYMM=.F.
+
+# number of ions types and masses
+    NTYPES = 1;  MASS = 26.982
+
+# excess (classical limit) free energy calculation
+    LFREE = .T.;  TEMPERATURE = 1000
+#    PTEMP= 10 90
+
+#  q points section
+       LRECIP = .T.
+       ND = 3;  NPOINTS = 100
+  QI =    0.0   0.0   0.0 \
+          0.0   0.5   0.5 \
+          0.0   0.0   0.0 \
+ 
+  QF =    0.5   0.5   1.0 \
+          0.0   0.0   0.0 \
+          0.5   0.5   0.5
+# Gamma - K - X - Gamma - L
+
+#LGAMMA=.T.
+QA=2; QB=2; QC=2
+
+LFORCEOUT=.F.
+# verbosity
+    IPRINT = 0

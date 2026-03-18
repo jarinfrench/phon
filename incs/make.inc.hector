@@ -1,0 +1,6 @@
+.SUFFIXES: .inc .f .f90
+FC = ftn -Mfree
+
+# general fortran flags  (there must a trailing blank on this line)
+# optimization
+OFLAG  = -O3

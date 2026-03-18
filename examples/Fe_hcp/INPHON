@@ -1,0 +1,43 @@
+# symmetryze force constant matrix
+#    LSYMM=.FALSE.
+#LEIGEN = .T.
+#EIGSIZE = 5
+#NAME1 = Fe
+LCENTRAL=.F.
+
+# number of ions types and masses
+    NTYPES = 1;  MASS = 55.847
+
+# generate superlattice
+    LSUPER = .F.;   NDIM = 3 3 2
+    DISP=50
+
+# free energy calculation
+    LFREE = .T.;  TEMPERATURE = 6000
+#    PTEMP = 10 500
+
+# q points section
+    LRECIP = .T.
+    ND = 5;  NPOINTS = 100
+    QI = 0.0        0.0        0.0 \   
+         0.5        0.0        0.0 \
+         0.66666666 0.33333333 0.0 \
+         0.0        0.0        0.0 \
+         0.0        0.0        0.5
+
+    QF = 0.5        0.0        0.0 \
+         0.66666666 0.33333333 0.0 \
+         0.0        0.0        0.0 \
+         0.0        0.0        0.5 \
+         0.66666666 0.33333333 0.0
+
+# density of states
+    LGAMMA = .TRUE.
+    QA = 4; QB = 4 ; QC = 4
+    DOSIN = 0;  DOSEND = 22;  DOSSTEP = 0.05; DOSSMEAR = .051  
+
+# write force constant matrix
+    LFORCEOUT = .T.
+
+# verbosity
+    IPRINT = 0

@@ -1,0 +1,6 @@
+.SUFFIXES: .inc .f 
+FC = gfortran 
+FREE =  -ffree-form -fallow-argument-mismatch
+
+# optimization
+OFLAG  = -O3

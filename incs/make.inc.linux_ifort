@@ -1,0 +1,6 @@
+.SUFFIXES: .inc .f
+FC = ifort 
+FREE = -FR
+
+# optimization
+OFLAG  = -O3

@@ -1,0 +1,7 @@
+.SUFFIXES: .inc .f
+FC = f90 
+FREE =  -free -dalign -xchip=ultra3 -xarch=v8plusb
+
+# optimization
+CFLAGS = -O 
+OFLAG  = 

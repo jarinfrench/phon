@@ -1,0 +1,6 @@
+.SUFFIXES: .inc .f 
+FC = g95
+FREE =  -ffree-form
+
+# optimization
+OFLAG  = -O3

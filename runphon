@@ -1,0 +1,73 @@
+#! /bin/sh
+#PBS -N phon_test
+#PBS -koe
+#PBS -j oe
+#PBS -l walltime=1:00:00
+#PBS -l select=1:ncpus=48:mpiprocs=48
+#PBS -P lwrs
+
+module restore scaild
+module load use.restricted VASP/6.3.0
+
+# ---------------------------------------------------------------
+#   batch file to run over several diplaced atoms
+# ---------------------------------------------------------------
+if [[ -f POSCAR.phon ]]; then 
+  echo "POSCAR.phon exists; remove before starting batchfile"
+  exit 1
+fi
+cp POSCAR POSCAR.phon 
+
+if [[ ! -f "DISP" ]]; then
+  echo "DISP file not found"
+  exit 1
+fi
+
+#  loop over all exited ions
+j=0
+while IFS= read -r line; do
+  ((j++))
+  echo "run number $j"
+
+  # use awk to displace atoms (somewhat tricky)
+  awk '
+  /SUBSIT/  {
+    npos=$2; x=$3; y=$4; z=$5
+  }
+  !/SUBSIT/ {
+    line++
+    if (line-7 == npos) {
+      printf "%12.9f %12.9f %12.9f\n", $1+x, $2+y, $3+z
+    } else if (line > 7) {
+      printf "%12.9f %12.9f %12.9f\n", $1, $2, $3
+    } else {
+      print 
+    } ' POSCAR <<EOF
+  SUBSIT ${line}
+  $(<POSCAR.phon)
+EOF
+
+  cat POSCAR
+  if [[ ! -f OUTCAR.$j ]]; then
+    mpirun vasp_std
+    mv OUTCAR OUTCAR.$j
+  fi
+
+  # use awk to extract forces 
+  echo "${line}" >DYNMAT.$j
+  awk '
+  /total drift:/ {start=0}
+  !/----------/  {if (start == 1) {printf "%14.8f  %14.8f  %14.8f\n",$4,$5,$6}}
+  /TOTAL-FORCE/  {start=1}
+  ' <OUTCAR.$j >>DYNMAT.$j
+done < DISP
+
+# restore POSCAR file
+mv POSCAR.phon POSCAR
+
+echo "$j" > FORCES
+i=1
+while [[ $i -le $j ]]; do
+  cat DYNMAT.$i >> FORCES
+  ((i++))
+done

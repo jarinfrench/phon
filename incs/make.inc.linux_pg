@@ -1,0 +1,6 @@
+.SUFFIXES: .inc .f
+FC = pgf90 
+FREE = -Mfree 
+
+# optimization
+OFLAG  = -O3 -byte_kinds
